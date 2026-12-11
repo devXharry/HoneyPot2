@@ -1,0 +1,6 @@
+{
+  "name": "SentinelPot",
+  "description": "Containerized low-interaction SSH honeypot with OSINT threat enrichment, unsupervised ML anomaly detection, and interactive threat analytics dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,41 @@
+server:
+  host: "0.0.0.0"
+  port: 2222
+  banner: "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.1"
+  host_key_path: "logs/host_rsa.key"
+  max_connections: 100
+  socket_timeout_sec: 30
+  session_timeout_sec: 120
+  hostname: "prod-web-01"
+
+logging:
+  raw_events_path: "logs/honeypot_events.jsonl"
+  enriched_events_path: "logs/enriched_events.jsonl"
+  app_log_level: "INFO"
+
+enrichment:
+  poll_interval_sec: 1.0
+  cache_ttl_sec: 3600
+  maxmind_city_db: "data/GeoLite2-City.mmdb"
+  maxmind_asn_db: "data/GeoLite2-ASN.mmdb"
+  abuseipdb_url: "https://api.abuseipdb.com/api/v2/check"
+  abuseipdb_max_age_days: 90
+  abuseipdb_timeout_sec: 5
+  fallback_geo_on_missing_mmdb: true
+
+ml:
+  contamination: 0.20
+  n_clusters: 4
+  random_state: 42
+  min_samples_for_ml: 2
+
+alerts:
+  high_abuse_threshold: 80
+  alert_on_interactive_anomaly: true
+  dedup_window_sec: 600
+  console_banners: true
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+  default_refresh_sec: 10

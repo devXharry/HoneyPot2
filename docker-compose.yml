@@ -1,0 +1,72 @@
+services:
+  sentinelpot_core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelpot_core
+    command: ["server"]
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data:ro
+    env_file:
+      - path: .env
+        required: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - sentinel_net
+
+  sentinelpot_enricher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelpot_enricher
+    command: ["enrich"]
+    depends_on:
+      - sentinelpot_core
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data:ro
+    env_file:
+      - path: .env
+        required: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - sentinel_net
+
+  sentinelpot_dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelpot_dashboard
+    command: ["dashboard"]
+    depends_on:
+      - sentinelpot_enricher
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data:ro
+    env_file:
+      - path: .env
+        required: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - sentinel_net
+
+networks:
+  sentinel_net:
+    driver: bridge
